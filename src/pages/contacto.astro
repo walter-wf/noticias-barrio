@@ -1,0 +1,24 @@
+---
+// src/pages/contacto.astro
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Buzón vecinal">
+  <h1>Buzón vecinal</h1>
+  <p>
+    ¿Tenés una novedad, aviso de obra o propuesta para el barrio? Completá el formulario o enviá el reporte.
+  </p>
+  <iframe
+    src="https://docs.google.com/forms/d/e/1FAIpQLSccdOAoWxxXVkE5Tz5wlsVBOk2-70Xy3dmIUF2ssRksr4Sxeg/viewform?embedded=true"
+    title="Formulario de aportes vecinales"
+    style="width:100%; height:650px; border:1px solid #d1d5db; border-radius:8px; background:#fff;"
+    loading="lazy"
+  >
+    Cargando formulario…
+    </iframe>
+  <iframe
+    src="about:blank"
+    title="Formulario de aportes vecinales"
+    style="width:100%; height:520px; border:1px solid #d1d5db; border-radius:8px; background:#fff;"
+  ></iframe>
+</BaseLayout>

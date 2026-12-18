@@ -1,0 +1,89 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Portal institucional de noticias, agenda y servicios del Barrio General Belgrano.",
+} = Astro.props;
+---
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title} | Barrio General Belgrano</title>
+    <style>
+      :root {
+        --verde: #0f5132;
+        --verde-claro: #e6f4ea;
+        --texto: #1f2937;
+        --borde: #d1d5db;
+        --fondo: #f8fafc;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        color: var(--texto);
+        background: var(--fondo);
+        line-height: 1.5;
+      }
+      header {
+        background: #fff;
+        border-bottom: 3px solid var(--verde);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      .nav-wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 14px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand { font-weight: 800; color: var(--verde); text-decoration: none; font-size: 1.15rem; }
+      nav { display: flex; flex-wrap: wrap; gap: 14px; }
+      nav a { color: var(--texto); text-decoration: none; font-weight: 500; }
+      nav a:hover { color: var(--verde); text-decoration: underline; }
+      main { max-width: 960px; margin: 0 auto; padding: 28px 20px; }
+      footer {
+        border-top: 1px solid var(--borde);
+        background: #fff;
+        margin-top: 48px;
+        padding: 24px 20px;
+        text-align: center;
+        font-size: 0.9rem;
+        color: #4b5563;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav-wrap">
+        <a class="brand" href="/">Barrio General Belgrano</a>
+        <nav aria-label="Principal">
+          <a href="/">Noticias</a>
+          <a href="/agenda">Agenda</a>
+          <a href="/utiles">Teléfonos útiles</a>
+          <a href="/contacto">Buzón vecinal</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer>
+      Portal vecinal informativo · Barrio General Belgrano · Sin fines comerciales
+    </footer>
+  </body>
+</html>

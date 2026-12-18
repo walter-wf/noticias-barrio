@@ -1,11 +1,89 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { telefonosUtiles } from "../data/telefono";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+interface NoticiaFrontmatter {
+  titulo: string;
+  resumen: string;
+  categoria: string;
+  fecha: string;
+}
+
+const modules = import.meta.glob<{ frontmatter: NoticiaFrontmatter }>(
+  "../content/noticias/*.md",
+  { eager: true }
+);
+
+const noticias = Object.entries(modules)
+  .map(([path, mod]) => ({
+    slug: path.split("/").pop()!.replace(".md", ""),
+    frontmatter: mod.frontmatter,
+  }))
+  .sort(
+    (a, b) =>
+      new Date(b.frontmatter.fecha).valueOf() -
+      new Date(a.frontmatter.fecha).valueOf()
+  )
+  .slice(0, 6);
+
+const agendaBarrio: { titulo: string; fecha: string; tipo: string }[] = [];
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout title="Inicio">
+  <section style="margin-bottom: 32px;">
+    <h1 style="margin: 0 0 8px;">Noticias y comunicados del barrio</h1>
+    <p style="margin: 0; color: #4b5563;">
+      Información oficial, avisos de servicios, agenda vecinal y canales de participación.
+    </p>
+  </section>
+
+  <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start;">
+    <section style="display: grid; gap: 16px;">
+      {noticias.map((nota) => (
+        <article style="background:#fff; border:1px solid #d1d5db; border-radius:8px; padding:18px;">
+          <span style="font-size:0.75rem; background:#e6f4ea; color:#0f5132; padding:3px 8px; border-radius:4px; font-weight:700;">
+            {nota.frontmatter.categoria}
+          </span>
+          <h2 style="margin:10px 0 6px; font-size:1.25rem;">{nota.frontmatter.titulo}</h2>
+          <small style="color:#6b7280;">
+            {new Date(nota.frontmatter.fecha).toLocaleDateString("es-AR")}
+          </small>
+          <p style="margin:10px 0 12px;">{nota.frontmatter.resumen}</p>
+          <a href={`/noticias/${nota.slug}`} style="color:#0f5132; font-weight:600; text-decoration:none;">
+            Leer nota completa →
+          </a>
+        </article>
+      ))}
+    </section>
+
+    <aside style="display: grid; gap: 20px;">
+      <section style="background:#fff; border:1px solid #d1d5db; border-radius:8px; padding:16px;">
+        <h2 style="margin:0 0 12px; font-size:1.05rem;">Próxima agenda</h2>
+        <ul style="list-style:none; padding:0; margin:0; display:grid; gap:12px;">
+          {agendaBarrio.map((ev) => (
+            <li style="border-bottom:1px solid #e5e7eb; padding-bottom:10px;">
+              <strong>{ev.titulo}</strong><br />
+              <small style="color:#4b5563;">{ev.fecha} · {ev.tipo}</small>
+            </li>
+          ))}
+          {agendaBarrio.length === 0 && <li>No hay eventos próximos.</li>}
+        </ul>
+        <a href="/agenda" style="display:inline-block; margin-top:10px; color:#0f5132; font-weight:600; text-decoration:none;">
+          Ver agenda completa →
+        </a>
+      </section>
+
+      <section style="background:#fff; border:1px solid #d1d5db; border-radius:8px; padding:16px;">
+        <h2 style="margin:0 0 12px; font-size:1.05rem;">Teléfonos útiles</h2>
+        <dl style="margin:0; display:grid; gap:8px;">
+          {telefonosUtiles.map((t) => (
+            <div style="display:flex; justify-content:space-between; gap:8px;">
+              <dt style="color:#374151;">{t.area}</dt>
+              <dd style="margin:0; font-weight:700; color:#0f5132;">{t.dato}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </aside>
+  </div>
+</BaseLayout>

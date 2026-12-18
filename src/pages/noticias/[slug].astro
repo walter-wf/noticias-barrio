@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+interface NoticiaFrontmatter {
+  titulo: string;
+  resumen: string;
+  categoria: string;
+  fecha: string;
+}
+
+interface NoticiaModule {
+  frontmatter: NoticiaFrontmatter;
+  Content: any;
+}
+
+export async function getStaticPaths() {
+  const modules = import.meta.glob<NoticiaModule>("../../content/noticias/*.md", {
+    eager: true,
+  });
+
+  return Object.entries(modules).map(([path, post]) => {
+    const slug = path.split("/").pop()!.replace(".md", "");
+    return {
+      params: { slug },
+      props: { post },
+    };
+  });
+}
+
+const { post } = Astro.props as { post: NoticiaModule };
+const { Content, frontmatter } = post;
+---
+
+<BaseLayout title={frontmatter.titulo} description={frontmatter.resumen}>
+  <article style="background:#fff; border:1px solid #d1d5db; border-radius:8px; padding:24px;">
+    <a href="/" style="color:#0f5132; text-decoration:none; font-weight:600;">← Volver a noticias</a>
+    <h1 style="margin:14px 0 6px;">{frontmatter.titulo}</h1>
+    <p style="color:#6b7280; margin:0 0 20px;">
+      {frontmatter.categoria} · {new Date(frontmatter.fecha).toLocaleDateString("es-AR")}
+    </p>
+    <Content />
+  </article>
+</BaseLayout>

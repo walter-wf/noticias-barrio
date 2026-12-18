@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+// agenda.ts does not currently export data; keep this page valid until it does.
+const agendaBarrio: { tipo: string; fecha: string; titulo: string; detalle: string }[] = [];
+---
+
+<BaseLayout title="Agenda" description="Eventos, cortes y asambleas del Barrio General Belgrano.">
+  <h1 style="margin: 0 0 8px;">Agenda del barrio</h1>
+  <p style="margin: 0 0 24px; color: #4b5563;">
+    Próximas actividades, operativos y avisos programados.
+  </p>
+
+  <div style="display: grid; gap: 16px;">
+    {agendaBarrio.length === 0 ? (
+      <p style="margin: 0; color: #4b5563;">No hay actividades programadas por el momento.</p>
+    ) : agendaBarrio.map((evento) => (
+      <article style="background: #fff; border: 1px solid #d1d5db; border-radius: 8px; padding: 18px;">
+        <div style="display: flex; justify-content: space-between; gap: 12px; align-items: center;">
+          <span style="font-size: 0.75rem; background: #e6f4ea; color: #0f5132; padding: 3px 8px; border-radius: 4px; font-weight: 700;">
+            {evento.tipo}
+          </span>
+          <time datetime={evento.fecha} style="color: #6b7280; font-size: 0.9rem;">
+            {new Date(`${evento.fecha}T00:00:00`).toLocaleDateString("es-AR")}
+          </time>
+        </div>
+        <h2 style="margin: 10px 0 6px; font-size: 1.15rem;">{evento.titulo}</h2>
+        <p style="margin: 0; color: #374151;">{evento.detalle}</p>
+      </article>
+    ))}
+  </div>
+</BaseLayout>

@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { telefonosUtiles } from "../data/telefono";
+---
+
+<BaseLayout title="Teléfonos útiles" description="Guardias, emergencias y servicios del Barrio General Belgrano.">
+  <h1 style="margin: 0 0 8px;">Teléfonos útiles</h1>
+  <p style="margin: 0 0 24px; color: #4b5563;">
+    Contactos de emergencia, servicios municipales y atención vecinal.
+  </p>
+
+  <section style="background: #fff; border: 1px solid #d1d5db; border-radius: 8px; padding: 20px;">
+    <dl style="margin: 0; display: grid; gap: 14px;">
+      {telefonosUtiles.map((t) => (
+        <div style="display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid #e5e7eb; padding-bottom: 12px;">
+          <dt style="color: #374151; font-weight: 500;">{t.area}</dt>
+          <dd style="margin: 0; font-weight: 700; color: #0f5132;">{t.dato}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</BaseLayout>
